@@ -3,7 +3,8 @@
 ## Interação 1
 - **Item:** R02
 - **LLM:** GitHub Copilot
-- **Prompt exato:** "calma, na atividade anterior eu escolhir estacionamento"
+- **Prompt (versão revisada para o diário):** "A atividade anterior definiu Estacionamento como tema. Adapte a implementação para esse domínio, usando as classes Veiculo, Carro, Moto e Caminhonete."
+- **Nota:** O texto foi reescrito para manter o foco técnico e não é uma transcrição literal.
 - **Resumo:** Corrigiu o tema escolhido inicialmente e orientou o uso de `Veiculo`, `Carro`, `Moto` e `Caminhonete`.
 - **Classificação:** B. Funcionou com ajuste: foi necessário trocar os nomes do domínio Feira pelos nomes de Estacionamento.
 - **Aprendizado:** O tema deve vir da atividade anterior e não pode ser trocado por suposição.
