@@ -183,6 +183,8 @@ O teste não gerou erro: o conteúdo da seção continuou presente no HTML. Reco
 
 As diretivas Blade não aparecem no HTML servido: o Laravel compila e renderiza os templates no servidor. Os links usam `route()` para acompanhar os nomes das rotas. O CSS fica em `public/` porque os arquivos dessa pasta são servidos diretamente como recursos estáticos.
 
+Removi também a view padrão `welcome.blade.php` do Laravel: ela não estava roteada, não estendia o layout e trazia links genéricos (`login`, `register`, documentação). Depois da remoção, todas as views do projeto passam a usar `layouts.app` e os links nomeados com `route()`.
+
 ## Atividade 06
 
 Adicionei a rota nomeada `produtos.index` e uma view Blade com tabela de vagas e serviços. `@forelse` percorre os dados, `@empty` apresenta uma mensagem quando a lista está vazia, e `@if` destaca valores acima de R$ 30,00.
