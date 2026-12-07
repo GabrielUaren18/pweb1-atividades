@@ -264,3 +264,36 @@ Sem o ponto de `->name('admin.')`, o route list mostrou `adminpainel`, `adminaju
 `Route [admin.painel] not defined.`. O grupo concatena o prefixo de nome com o nome de cada
 rota, portanto o ponto é o separador necessário. Restaurei `admin.`; as três rotas voltaram
 aos nomes acima e `/` respondeu HTTP 200.
+
+## Tarefa 08 — Do grupo ao resource
+
+`php artisan route:list --name=veiculos`:
+
+```text
+ GET|HEAD veiculos .. veiculos.index › VeiculoController@index
+ POST veiculos .. veiculos.store › VeiculoController@store
+ GET|HEAD veiculos/create .. veiculos.create › VeiculoController@create
+ GET|HEAD veiculos/json .. veiculos.json › VeiculoController@json
+ GET|HEAD veiculos/{indice} .. veiculos.show › VeiculoController@show
+ GET|HEAD veiculos/{indice}/simular/{quantidade?} .. veiculos.simular › VeiculoController@simular
+
+ Showing [6] routes
+```
+
+Sem `->parameters(['veiculos' => 'indice'])`, `php artisan route:list --name=veiculos.show`
+mostrou `GET|HEAD veiculos/{veiculo}`. Mantive o parâmetro como `indice` para os métodos
+e links existentes. O menu continuou funcionando porque usa o nome `veiculos.create`, que
+o resource mantém mesmo mudando o endereço para `/veiculos/create`. `curl.exe -I
+/veiculos/novo` respondeu `HTTP/1.1 301 Moved Permanently`, `Location: /veiculos/create`.
+
+Antes do padrão global, `/veiculos/abc` encontrou o show do resource e respondeu HTTP 500:
+`VeiculoController::show(): Argument #1 ($indice) must be of type int, string given`. Com
+`Route::pattern('indice', '[0-9]+')`, o caminho deixou de corresponder ao show e passou a
+responder 404 pela rota fallback. No projeto de sábado, o show declarado manualmente já
+tinha `whereNumber('indice')`; a rota show gerada pelo resource não herdou essa restrição.
+
+Sem o padrão, movi temporariamente o redirect para depois do resource: `/veiculos/novo`
+foi capturado por `veiculos/{indice}` e gerou o mesmo erro de tipo 500, por isso o redirect
+precisa ficar antes do resource. Com o padrão ativo, a mesma mudança temporária ainda
+respondeu 301 para `/veiculos/create`, pois `novo` não satisfaz o padrão numérico. Deixei
+o redirect acima do resource no código final.
