@@ -115,3 +115,31 @@ Neste mapa, ambos retornam as mesmas cinco rotas porque todas as rotas de veícu
 `veiculos` tanto no nome quanto no caminho. O `-v` mostra o middleware `web`; dele dependem
 a sessão do cadastro, a validação CSRF do formulário e a persistência de erros/valores
 antigos após redirecionamentos de validação.
+
+## Tarefa 03 — Route::view e redirecionamento permanente
+
+`curl.exe -I`:
+
+```text
+/catalogo
+HTTP/1.1 301 Moved Permanently
+Location: /veiculos
+
+/inicio
+HTTP/1.1 302 Found
+Location: http://127.0.0.1:8000
+```
+
+O 301 indica que o endereço antigo foi substituído permanentemente e `/catalogo` agora
+aponta para a lista. O 302 de `/inicio` é temporário. A view `/manutencao`, consultada
+com `curl.exe -i`, respondeu:
+
+```text
+HTTP/1.1 503 Service Unavailable
+Content-Type: text/html; charset=utf-8
+```
+
+Ela agora renderiza uma página Blade no layout e não apenas texto, mas continua com status
+503. No navegador, `/sobre` mostrou o menu, a descrição e `Versão 2.0`. `Route::view` é
+adequada para uma view estática que só precisa receber dados; quando há fluxo, validação,
+sessão ou regra de negócio, a rota deve chamar um controller.
