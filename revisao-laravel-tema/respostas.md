@@ -240,3 +240,27 @@ O grupo de veículos reúne controller, prefixo `veiculos` e prefixo de nomes `v
 alterar suas seis rotas. `web.php` tinha 58 linhas antes e ficou com 52: os dois grupos
 eliminaram a repetição do controller/URI/nome e concentraram as ações de página. O mapa
 continuou com 15 rotas antes e depois do agrupamento.
+
+## Tarefa 07 — Uma área administrativa
+
+`php artisan route:list --path=admin`:
+
+```text
+ GET|HEAD admin .. admin.painel › AdminController@painel
+ GET|HEAD admin/ajuda .. admin.ajuda
+ POST admin/limpar .. admin.limpar › AdminController@limpar
+
+ Showing [3] routes
+```
+
+Após limpar o cadastro de teste anterior, cadastrei `ADM1A23` (City) e `ADM2B34` (Civic)
+no navegador. `/veiculos` mostrou os dois novos veículos; `/admin` mostrou total 2, Carros
+2, Motos 0 e Caminhonetes 0. Ao enviar o formulário **Limpar cadastros**, o painel exibiu
+`Cadastros apagados.` e todos os totais foram a zero. Ao abrir `/veiculos` novamente,
+restaram os três veículos fixos e nenhum dos dois cadastrados na sessão.
+
+Sem o ponto de `->name('admin.')`, o route list mostrou `adminpainel`, `adminajuda` e
+`adminlimpar`. Como o menu chama `route('admin.painel')`, `/` respondeu HTTP 500 com
+`Route [admin.painel] not defined.`. O grupo concatena o prefixo de nome com o nome de cada
+rota, portanto o ponto é o separador necessário. Restaurei `admin.`; as três rotas voltaram
+aos nomes acima e `/` respondeu HTTP 200.

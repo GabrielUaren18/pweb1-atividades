@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PaginaController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\VeiculoController;
 
 Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');
@@ -44,6 +45,15 @@ Route::controller(VeiculoController::class)
         Route::get('/{indice}', 'show')
             ->whereNumber('indice')
             ->name('show');
+    });
+
+Route::prefix('admin')
+    ->name('admin.')
+    ->controller(AdminController::class)
+    ->group(function () {
+        Route::get('/', 'painel')->name('painel');
+        Route::post('/limpar', 'limpar')->name('limpar');
+        Route::view('/ajuda', 'admin.ajuda')->name('ajuda');
     });
 
 // Esta é a última rota: captura qualquer endereço que não tenha sido definido acima.

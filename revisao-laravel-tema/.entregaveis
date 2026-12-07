@@ -4,6 +4,7 @@ app/Domain/Estacionamento/Moto.php
 app/Domain/Estacionamento/Caminhonete.php
 app/Http/Controllers/VeiculoController.php
 app/Http/Controllers/PaginaController.php
+app/Http/Controllers/AdminController.php
 routes/web.php
 resources/views/layouts/app.blade.php
 resources/views/partials/menu.blade.php
@@ -16,6 +17,8 @@ resources/views/sobre.blade.php
 resources/views/manutencao.blade.php
 resources/views/contato.blade.php
 resources/views/veiculos/simular.blade.php
+resources/views/admin/painel.blade.php
+resources/views/admin/ajuda.blade.php
 rotas-antes.txt
 rotas-t05.txt
 rotas-t06.txt
