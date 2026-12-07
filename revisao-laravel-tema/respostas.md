@@ -166,3 +166,32 @@ Sem token CSRF, `curl.exe -i -X DELETE http://127.0.0.1:8000/contato` respondeu
 grupo `web` interrompe a requisição sem um token válido, antes da closure. DELETE em
 `/contato` não tem rota correspondente e por isso resulta em 405; POST corresponde à rota,
 mas sem token válido recebe 419 do middleware.
+
+## Tarefa 05 — Parâmetros para o controller
+
+Os resultados observados para `/veiculos/0/simular`, `/veiculos/0/simular/2.5`,
+`/veiculos/0/simular/2.5?formato=json` e `/veiculos/99/simular/2` foram,
+respectivamente: HTML 200 com 1 hora e R$ 6,00; HTML 200 com 2.5 horas e R$ 15,00;
+JSON 200; e 404. O corpo JSON foi:
+
+```json
+{"veiculo":"ABC1D23","quantidade":2.5,"total":15}
+```
+
+No detalhe de `/veiculos/0`, os links de simulação apontaram para
+`/veiculos/0/simular/1`, `/veiculos/0/simular/2` e `/veiculos/0/simular/5`.
+O primeiro segmento variável da rota preenche `$indice`, o próximo preenche
+`$quantidade`; a ausência do último usa o padrão `1`. Laravel injeta o objeto
+`Illuminate\Http\Request` do request atual pelo container, não pela URL. O query string
+`formato=json` é lido por `$request->query()`.
+
+Retirando temporariamente `= 1` e abrindo `/veiculos/0/simular`, obtive HTTP 500 e:
+
+```text
+ArgumentCountError: Too few arguments to function
+App\Http\Controllers\VeiculoController::simular(), 2 passed in
+Illuminate\Routing\ControllerDispatcher.php on line 46 and exactly 3 expected
+```
+
+Sem o valor padrão, a rota opcional fornece apenas `Request` e `indice`, mas o método exige
+também `quantidade`. Restaurei `= 1`; o mesmo endereço voltou a mostrar 1 hora e R$ 6,00.

@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
-use App\Domain\Estacionamento\Carro;
 use App\Http\Controllers\VeiculoController;
 
 Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');
@@ -32,13 +31,6 @@ Route::get('/status', function () {
     ];
 });
 
-Route::get('/simular/{quantidade}', function (float $quantidade) {
-    $veiculo = new Carro('ABC1D23', 'Sedan');
-    $total = number_format($veiculo->calcularTarifa($quantidade), 2, ',', '.');
-
-    return "{$quantidade} hora(s) no carro {$veiculo->getPlaca()} custam R$ {$total}";
-})->where('quantidade', '[0-9]+(\.[0-9]+)?');
-
 Route::get('/inicio', fn () => redirect('/', 302));
 
 Route::get('/', function () {
@@ -52,6 +44,10 @@ Route::get('/veiculos', [VeiculoController::class, 'index'])->name('veiculos.ind
 Route::get('/veiculos/novo', [VeiculoController::class, 'create'])->name('veiculos.create');
 Route::post('/veiculos', [VeiculoController::class, 'store'])->name('veiculos.store');
 Route::get('/veiculos/json', [VeiculoController::class, 'json'])->name('veiculos.json');
+Route::get('/veiculos/{indice}/simular/{quantidade?}', [VeiculoController::class, 'simular'])
+    ->whereNumber('indice')
+    ->where('quantidade', '[0-9]+(\.[0-9]+)?')
+    ->name('veiculos.simular');
 Route::get('/veiculos/{indice}', [VeiculoController::class, 'show'])
     ->whereNumber('indice')
     ->name('veiculos.show');
