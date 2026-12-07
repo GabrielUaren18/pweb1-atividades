@@ -24,7 +24,7 @@ class VeiculoController extends Controller
 
     private function itens(): array
     {
-        // Mantém os veículos fixos e remonta os cadastrados a partir da sessão.
+        // Os exemplos são fixos; os novos veículos são reconstruídos dos dados da sessão.
         $fixos = [
             new Carro('ABC1D23', 'Sedan'),
             new Moto('XYZ2E34', 'CG 160'),
@@ -60,6 +60,7 @@ class VeiculoController extends Controller
         $total = $veiculo->calcularTarifa($quantidade);
 
         if ($request->query('formato') === 'json') {
+            // A query string permite reutilizar o cálculo como resposta de API.
             return response()->json([
                 'veiculo' => $veiculo->getPlaca(),
                 'quantidade' => $quantidade,
@@ -103,6 +104,7 @@ class VeiculoController extends Controller
                 ->withInput();
         }
 
+        // A sessão mantém o cadastro disponível nas próximas requisições do visitante.
         session()->push('veiculos', $dados);
 
         return redirect()->route('veiculos.index')

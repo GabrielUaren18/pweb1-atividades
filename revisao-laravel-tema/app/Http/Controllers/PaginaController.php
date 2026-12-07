@@ -16,6 +16,7 @@ class PaginaController extends Controller
 
     public function contato(Request $request)
     {
+        // GET exibe o formulário; POST valida a mensagem e devolve uma confirmação temporária.
         if ($request->isMethod('post')) {
             $request->validate(['mensagem' => 'required|min:10']);
 

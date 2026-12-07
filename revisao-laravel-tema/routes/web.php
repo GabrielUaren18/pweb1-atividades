@@ -16,6 +16,7 @@ Route::controller(PaginaController::class)->group(function () {
     Route::match(['get', 'post'], '/contato', 'contato')->name('contato');
 });
 
+// Aceita qualquer verbo HTTP e devolve o método usado junto com os dados enviados.
 Route::any('/eco', function (Request $request) {
     return ['verbo' => $request->method(), 'dados' => $request->all()];
 });
@@ -31,11 +32,13 @@ Route::get('/status', function () {
 
 Route::get('/inicio', fn () => redirect('/', 302));
 
+// Compartilha prefixo, nome e controller entre as rotas de veículos.
 Route::controller(VeiculoController::class)
     ->prefix('veiculos')
     ->name('veiculos.')
     ->group(function () {
         Route::get('/json', 'json')->name('json');
+        // quantidade é opcional; a restrição aceita valores inteiros ou decimais.
         Route::get('/{indice}/simular/{quantidade?}', 'simular')
             ->whereNumber('indice')
             ->where('quantidade', '[0-9]+(\.[0-9]+)?')
@@ -44,10 +47,12 @@ Route::controller(VeiculoController::class)
 
 Route::permanentRedirect('/veiculos/novo', '/veiculos/create');
 
+// Gera somente as ações necessárias e nomeia o parâmetro da rota como "indice".
 Route::resource('veiculos', VeiculoController::class)
     ->only(['index', 'create', 'store', 'show'])
     ->parameters(['veiculos' => 'indice']);
 
+// Agrupa as rotas administrativas com prefixo, nomes e controller em comum.
 Route::prefix('admin')
     ->name('admin.')
     ->controller(AdminController::class)
@@ -57,6 +62,7 @@ Route::prefix('admin')
         Route::view('/ajuda', 'admin.ajuda')->name('ajuda');
     });
 
+// Vagas oferece apenas listagem e consulta, sem rotas para alterar dados.
 Route::resource('vagas', VagaController::class)
     ->except(['create', 'store', 'edit', 'update', 'destroy']);
 
