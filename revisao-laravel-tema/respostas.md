@@ -44,3 +44,74 @@ Conferi a continuação do sábado no navegador:
 - `/veiculos/novo` exibiu o formulário de cadastro.
 
 Não foi necessário completar funcionalidades do sábado antes de iniciar as novas tarefas.
+
+## Tarefa 02 — Lendo o mapa de rotas
+
+`php artisan route:list --except-vendor --method=POST`:
+
+```text
+ POST veiculos .. veiculos.store › VeiculoController@store
+
+ Showing [1] routes
+```
+
+`php artisan route:list --except-vendor --name=veiculos`:
+
+```text
+ GET|HEAD veiculos .. veiculos.index › VeiculoController@index
+ POST veiculos .. veiculos.store › VeiculoController@store
+ GET|HEAD veiculos/json .. veiculos.json › VeiculoController@json
+ GET|HEAD veiculos/novo .. veiculos.create › VeiculoController@create
+ GET|HEAD veiculos/{indice} .. veiculos.show › VeiculoController@show
+
+ Showing [5] routes
+```
+
+`php artisan route:list --except-vendor --path=veiculos`:
+
+```text
+ GET|HEAD veiculos .. veiculos.index › VeiculoController@index
+ POST veiculos .. veiculos.store › VeiculoController@store
+ GET|HEAD veiculos/json .. veiculos.json › VeiculoController@json
+ GET|HEAD veiculos/novo .. veiculos.create › VeiculoController@create
+ GET|HEAD veiculos/{indice} .. veiculos.show › VeiculoController@show
+
+ Showing [5] routes
+```
+
+`php artisan route:list --except-vendor -v`:
+
+```text
+ GET|HEAD / .. inicio › routes/web.php:33
+ ⇂ web
+ GET|HEAD inicio .. routes/web.php:31
+ ⇂ web
+ GET|HEAD manutencao .. routes/web.php:27
+ ⇂ web
+ GET|HEAD simular/{quantidade} .. routes/web.php:20
+ ⇂ web
+ GET|HEAD sobre .. routes/web.php:7
+ ⇂ web
+ GET|HEAD status .. routes/web.php:11
+ ⇂ web
+ GET|HEAD veiculos .. veiculos.index › VeiculoController@index
+ ⇂ web
+ POST veiculos .. veiculos.store › VeiculoController@store
+ ⇂ web
+ GET|HEAD veiculos/json .. veiculos.json › VeiculoController@json
+ ⇂ web
+ GET|HEAD veiculos/novo .. veiculos.create › VeiculoController@create
+ ⇂ web
+ GET|HEAD veiculos/{indice} .. veiculos.show › VeiculoController@show
+ ⇂ web
+ GET|HEAD {fallbackPlaceholder} .. routes/web.php:49
+ ⇂ web
+
+ Showing [12] routes
+```
+
+`--name` filtra pelo nome registrado, enquanto `--path` procura o segmento do endereço.
+Neste mapa, ambos retornam as mesmas cinco rotas porque todas as rotas de veículos têm
+`veiculos` tanto no nome quanto no caminho. O `-v` mostra o middleware `web`; dele dependem
+a sessão do cadastro, a validação CSRF do formulário e a persistência de erros/valores
+antigos após redirecionamentos de validação.
