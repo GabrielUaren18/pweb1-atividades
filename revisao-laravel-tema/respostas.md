@@ -195,3 +195,48 @@ Illuminate\Routing\ControllerDispatcher.php on line 46 and exactly 3 expected
 
 Sem o valor padrão, a rota opcional fornece apenas `Request` e `indice`, mas o método exige
 também `quantidade`. Restaurei `= 1`; o mesmo endereço voltou a mostrar 1 hora e R$ 6,00.
+
+## Tarefa 06 — Agrupando as rotas
+
+Salvei os mapas em `rotas-t05.txt` e `rotas-t06.txt`. A saída de
+`git diff --no-index rotas-t05.txt rotas-t06.txt` foi:
+
+```diff
+diff --git a/rotas-t05.txt b/rotas-t06.txt
+index 556626e..47a206e 100644
+--- a/rotas-t05.txt
++++ b/rotas-t06.txt
+@@ -1,19 +1,19 @@
+ 
+- GET|HEAD / .. inicio › routes/web.php:36
++ GET|HEAD / .. inicio › PaginaController@inicio
+  ANY catalogo .. catalogo.legado › Illuminate\Routing › RedirectController
+- GET|POST|HEAD contato .. contato › routes/web.php:11
+- ANY eco .. routes/web.php:21
+- GET|HEAD inicio .. routes/web.php:34
++ GET|POST|HEAD contato .. contato › PaginaController@contato
++ ANY eco .. routes/web.php:17
++ GET|HEAD inicio .. routes/web.php:30
+  GET|HEAD manutencao .. 
+  GET|HEAD sobre .. sobre
+- GET|HEAD status .. routes/web.php:25
++ GET|HEAD status .. routes/web.php:21
+  GET|HEAD veiculos .. veiculos.index › VeiculoController@index
+  POST veiculos .. veiculos.store › VeiculoController@store
+  GET|HEAD veiculos/json .. veiculos.json › VeiculoController@json
+  GET|HEAD veiculos/novo .. veiculos.create › VeiculoController@create
+  GET|HEAD veiculos/{indice} .. veiculos.show › VeiculoController@show
+  GET|HEAD veiculos/{indice}/simular/{quantidade?} .. veiculos.simular › VeiculoController@simular
+- GET|HEAD {fallbackPlaceholder} .. routes/web.php:56
++ GET|HEAD {fallbackPlaceholder} .. routes/web.php:50
+ 
+  Showing [15] routes
+```
+
+As ações de `/` e `/contato` mudaram de closures para `PaginaController@inicio` e
+`PaginaController@contato`. Os números de linha de outras closures e do fallback mudaram
+porque o `web.php` foi reorganizado; a lista de rotas e os nomes de `veiculos.*` não mudaram.
+O grupo de veículos reúne controller, prefixo `veiculos` e prefixo de nomes `veiculos.` sem
+alterar suas seis rotas. `web.php` tinha 58 linhas antes e ficou com 52: os dois grupos
+eliminaram a repetição do controller/URI/nome e concentraram as ações de página. O mapa
+continuou com 15 rotas antes e depois do agrupamento.
