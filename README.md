@@ -23,6 +23,7 @@ Este é o meu repositório de atividades da disciplina. Cada aula tem a sua pró
 | 05 | [`aula05-mvc`](aula05-mvc/) | Laravel: rotas, views e controllers | ✅ |
 | 06 | [`aula06-pratica`](aula06-pratica/) | Laravel na prática (rotas, views e controllers) | ✅ |
 | Sábado letivo | [`sabado-letivo`](sabado-letivo/) | Laravel com Estacionamento: PHP, POO e apoio de LLM | ✅ |
+| Revisão final | [`revisao-laravel-tema`](revisao-laravel-tema/) | Laravel: Estacionamento / evolução do projeto do sábado | ✅ |
 
 ## Projeto integrador: Perfil do Estudante
 
