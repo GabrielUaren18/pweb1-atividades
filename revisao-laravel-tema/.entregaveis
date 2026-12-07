@@ -6,6 +6,7 @@ app/Http/Controllers/VeiculoController.php
 app/Http/Controllers/PaginaController.php
 app/Http/Controllers/AdminController.php
 app/Http/Controllers/VagaController.php
+app/Providers/AppServiceProvider.php
 routes/web.php
 resources/views/layouts/app.blade.php
 resources/views/partials/menu.blade.php
@@ -25,5 +26,6 @@ resources/views/vagas/show.blade.php
 rotas-antes.txt
 rotas-t05.txt
 rotas-t06.txt
+rotas-depois.txt
 README.md
 respostas.md

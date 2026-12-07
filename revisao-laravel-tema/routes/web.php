@@ -1,11 +1,11 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use Illuminate\Http\Request;
-use App\Http\Controllers\PaginaController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\PaginaController;
 use App\Http\Controllers\VagaController;
 use App\Http\Controllers\VeiculoController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
 
 Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');
 Route::view('/manutencao', 'manutencao', [], 503);

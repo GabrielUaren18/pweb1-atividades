@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use InvalidArgumentException;
-use App\Domain\Estacionamento\Veiculo;
+use App\Domain\Estacionamento\Caminhonete;
 use App\Domain\Estacionamento\Carro;
 use App\Domain\Estacionamento\Moto;
-use App\Domain\Estacionamento\Caminhonete;
+use App\Domain\Estacionamento\Veiculo;
+use Illuminate\Http\Request;
+use InvalidArgumentException;
 
 class VeiculoController extends Controller
 {
@@ -77,6 +77,7 @@ class VeiculoController extends Controller
             fn (Veiculo $veiculo) => $veiculo->paraArray(),
             $this->itens()
         );
+
         return response()->json($dados);
     }
 

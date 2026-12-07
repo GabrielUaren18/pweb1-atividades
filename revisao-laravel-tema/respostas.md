@@ -320,3 +320,122 @@ rota `vagas.create`; o identificador `create` não corresponde a nenhuma das tr�
 método respondeu 404. Não deixei as sete ações do resource com métodos vazios: isso
 publicaria rotas de cadastro, edição e exclusão que o sistema não implementa e daria a
 impressão incorreta de que essas operações são suportadas.
+
+## Tarefa 10 — Cache, mapa final e revisão
+
+### Cache de rotas
+
+`php artisan route:cache` respondeu `Routes cached successfully.`. Depois acrescentei
+temporariamente `/cache-probe`; com o cache antigo, `route:list --path=cache-probe` informou
+que não havia rotas correspondentes e o GET respondeu HTTP 404. Após
+`php artisan route:clear` (`Route cache cleared successfully.`), o mesmo GET respondeu
+`Route cache cleared` e HTTP 200. Durante o desenvolvimento, o cache pode esconder
+alterações recentes e levar a testar um mapa diferente do arquivo atual.
+
+### Nome duplicado
+
+Dei temporariamente a `/catalogo` o nome já usado por `veiculos.index`. `php artisan
+route:cache` retornou:
+
+```text
+LogicException
+Unable to prepare route [catalogo] for serialization. Another route has already been
+assigned name [veiculos.index].
+```
+
+Depois de `route:clear`, a página inicial continuou renderizando. O link **Veículos** no
+navegador apontou para `http://127.0.0.1:8000/veiculos`; `route('veiculos.index')` também
+resolveu para o URI `veiculos`. O route list revelou os dois registros com esse nome, mas o
+helper continuou usando a rota resource. O cache recusa a duplicidade para evitar nomes
+ambíguos e links com destino imprevisível. Removi o nome duplicado e restaurei
+`catalogo.legado`.
+
+### Comparação dos mapas
+
+`rotas-antes.txt` contém 12 rotas e 7 closures; `rotas-depois.txt` contém 21 rotas e 4
+closures. A saída de `git diff --no-index rotas-antes.txt rotas-depois.txt` foi:
+
+```diff
+diff --git a/rotas-antes.txt b/rotas-depois.txt
+index 5564628..3a40fe4 100644
+--- a/rotas-antes.txt
++++ b/rotas-depois.txt
+@@ -1,16 +1,25 @@
+
+- GET|HEAD / .. inicio › routes/web.php:33
+- GET|HEAD inicio .. routes/web.php:31
+- GET|HEAD manutencao .. routes/web.php:27
+- GET|HEAD simular/{quantidade} .. routes/web.php:20
+- GET|HEAD sobre .. routes/web.php:7
+- GET|HEAD status .. routes/web.php:11
++ GET|HEAD / .. inicio › PaginaController@inicio
++ GET|HEAD admin .. admin.painel › AdminController@painel
++ GET|HEAD admin/ajuda .. admin.ajuda
++ POST admin/limpar .. admin.limpar › AdminController@limpar
++ ANY catalogo .. catalogo.legado › Illuminate\Routing › RedirectController
++ GET|POST|HEAD contato .. contato › PaginaController@contato
++ ANY eco .. routes/web.php:19
++ GET|HEAD inicio .. routes/web.php:32
++ GET|HEAD manutencao ..
++ GET|HEAD sobre .. sobre
++ GET|HEAD status .. routes/web.php:23
++ GET|HEAD vagas .. vagas.index › VagaController@index
++ GET|HEAD vagas/{vaga} .. vagas.show › VagaController@show
+  GET|HEAD veiculos .. veiculos.index › VeiculoController@index
+  POST veiculos .. veiculos.store › VeiculoController@store
++ GET|HEAD veiculos/create .. veiculos.create › VeiculoController@create
+  GET|HEAD veiculos/json .. veiculos.json › VeiculoController@json
+- GET|HEAD veiculos/novo .. veiculos.create › VeiculoController@create
++ ANY veiculos/novo .. Illuminate\Routing › RedirectController
+  GET|HEAD veiculos/{indice} .. veiculos.show › VeiculoController@show
++ GET|HEAD veiculos/{indice}/simular/{quantidade?} .. veiculos.simular › VeiculoController@simular
+- GET|HEAD {fallbackPlaceholder} .. routes/web.php:49
++ GET|HEAD {fallbackPlaceholder} .. routes/web.php:64
+
+- Showing [12] routes
++ Showing [21] routes
+```
+
+As rotas nomeadas de veículos para lista, cadastro, gravação, JSON e detalhe mantiveram
+seus nomes; `veiculos.create` agora aponta para `/veiculos/create`, e a simulação recebeu
+`veiculos.simular`. Foram acrescentadas `contato`, `catalogo.legado`, `admin.*` e `vagas.*`.
+O endereço antigo `/simular/{quantidade}` foi substituído pela simulação ligada a um veículo;
+foram adicionados `/eco`, `/admin`, `/vagas` e seus detalhes, e `/veiculos/novo` agora redireciona.
+
+### Doze perguntas de revisão
+
+1. **O que é uma rota e por que usar rotas?** É o mapeamento de um método HTTP e endereço
+   para uma ação da aplicação. O Laravel centraliza esse mapeamento em vez de expor arquivos
+   diretamente, permitindo controlar acesso, validação e resposta.
+2. **O que vai em `routes/web.php`? Por que não há `api.php` e como criá-lo?** Nele ficam as
+   rotas web, com middleware de sessão e CSRF. O esqueleto atual não cria `routes/api.php`
+   por padrão; `php artisan install:api` cria o arquivo e instala a configuração de API.
+3. **Diferença entre `{nome}` e `{nome?}`?** O primeiro é obrigatório; o segundo é opcional.
+   O método também precisa declarar um valor padrão para o argumento opcional.
+4. **Quando usar `Route::view` ou `Route::redirect`?** `Route::view` entrega uma view sem
+   lógica de controller; `Route::redirect` encaminha para outro endereço. 302 é temporário;
+   301 informa que a mudança é permanente.
+5. **Para que servem `Route::any` e `Route::match`? Por que POST via curl recebe 419?**
+   `any` aceita todos os verbos suportados pelo router; `match` limita a lista informada.
+   Um POST sem token CSRF válido é interrompido pelo middleware web com 419.
+6. **Por que nomear rotas e o que `route()` faz?** Nomes evitam espalhar URLs fixas pelo
+   código; `route()` gera o endereço correspondente e substitui parâmetros.
+7. **Por que usar controller e como a rota indica o método?** O controller organiza o fluxo
+   fora do arquivo de rotas. A rota pode indicar `[Controller::class, 'metodo']` ou usar
+   `Route::controller(...)` e apontar o nome do método.
+8. **Como o parâmetro da URL chega ao controller e à view?** O router captura o segmento
+   que corresponde a `{indice}` e o entrega ao argumento do método; o controller então
+   passa o valor à view, por exemplo com `compact()`.
+9. **O que fazem `@extends`, `@section`, `@yield` e `@include`?** `@extends` escolhe um
+   layout; `@section` fornece conteúdo; `@yield` marca o ponto de inserção; `@include`
+   reutiliza um partial.
+10. **O que economiza um grupo?** Evita repetir configuração comum. `Route::controller`
+    define o controller; `prefix` acrescenta um segmento às URLs; `name` acrescenta um
+    prefixo aos nomes.
+11. **O que cria `Route::resource` e `make:controller --resource`?** O resource registra
+    as sete ações convencionais (index, create, store, show, edit, update e destroy);
+    `make:controller --resource` gera os métodos correspondentes. `only` mantém ações
+    selecionadas e `except` remove ações selecionadas.
+12. **Para que servem `route:cache` e `route:clear`?** O primeiro compila as rotas para
+    inicialização mais rápida; o segundo apaga o cache. Não se deve manter cache durante o
+    desenvolvimento porque mudanças nas rotas ficam ocultas até limpar ou regenerar o cache.
