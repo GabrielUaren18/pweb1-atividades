@@ -1,0 +1,25 @@
+
+ GET|HEAD / .. inicio › PaginaController@inicio
+ GET|HEAD admin .. admin.painel › AdminController@painel
+ GET|HEAD admin/ajuda .. admin.ajuda
+ POST admin/limpar .. admin.limpar › AdminController@limpar
+ ANY catalogo .. catalogo.legado › Illuminate\Routing › RedirectController
+ GET|POST|HEAD contato .. contato › PaginaController@contato
+ ANY eco .. routes/web.php:19
+ GET|HEAD inicio .. routes/web.php:32
+ GET|HEAD manutencao .. 
+ GET|HEAD sobre .. sobre
+ GET|HEAD status .. routes/web.php:23
+ GET|HEAD vagas .. vagas.index › VagaController@index
+ GET|HEAD vagas/{vaga} .. vagas.show › VagaController@show
+ GET|HEAD veiculos .. veiculos.index › VeiculoController@index
+ POST veiculos .. veiculos.store › VeiculoController@store
+ GET|HEAD veiculos/create .. veiculos.create › VeiculoController@create
+ GET|HEAD veiculos/json .. veiculos.json › VeiculoController@json
+ ANY veiculos/novo .. Illuminate\Routing › RedirectController
+ GET|HEAD veiculos/{indice} .. veiculos.show › VeiculoController@show
+ GET|HEAD veiculos/{indice}/simular/{quantidade?} .. veiculos.simular › VeiculoController@simular
+ GET|HEAD {fallbackPlaceholder} .. routes/web.php:64
+
+ Showing [21] routes
+
