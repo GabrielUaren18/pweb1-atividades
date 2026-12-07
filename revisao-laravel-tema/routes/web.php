@@ -1,12 +1,27 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 use App\Domain\Estacionamento\Carro;
 use App\Http\Controllers\VeiculoController;
 
 Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');
 Route::view('/manutencao', 'manutencao', [], 503);
 Route::permanentRedirect('/catalogo', '/veiculos')->name('catalogo.legado');
+
+Route::match(['get', 'post'], '/contato', function (Request $request) {
+    if ($request->isMethod('post')) {
+        $request->validate(['mensagem' => 'required|min:10']);
+
+        return back()->with('sucesso', 'Mensagem recebida!');
+    }
+
+    return view('contato');
+})->name('contato');
+
+Route::any('/eco', function (Request $request) {
+    return ['verbo' => $request->method(), 'dados' => $request->all()];
+});
 
 Route::get('/status', function () {
     return [

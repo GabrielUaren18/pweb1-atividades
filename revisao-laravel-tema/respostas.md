@@ -143,3 +143,26 @@ Ela agora renderiza uma página Blade no layout e não apenas texto, mas continu
 503. No navegador, `/sobre` mostrou o menu, a descrição e `Versão 2.0`. `Route::view` é
 adequada para uma view estática que só precisa receber dados; quando há fluxo, validação,
 sessão ou regra de negócio, a rota deve chamar um controller.
+
+## Tarefa 04 — Uma rota, vários verbos
+
+No navegador, enviar o formulário `/contato` vazio exibiu `The mensagem field is
+required.`; enviar `Olá, gostaria de informações sobre tarifas.` mostrou `Mensagem
+recebida!`.
+
+Sem token CSRF, `curl.exe -i -X DELETE http://127.0.0.1:8000/contato` respondeu
+`HTTP/1.1 405 Method Not Allowed`; `curl.exe -i -X POST .../contato` respondeu
+`HTTP/1.1 419 unknown status`.
+
+`curl.exe -i "http://127.0.0.1:8000/eco?x=1"` respondeu `HTTP/1.1 200 OK`,
+`Content-Type: application/json` e:
+
+```json
+{"verbo":"GET","dados":{"x":"1"}}
+```
+
+`curl.exe -i -X PUT http://127.0.0.1:8000/eco` respondeu
+`HTTP/1.1 419 unknown status`: o `Route::any` reconhece PUT, mas o middleware CSRF do
+grupo `web` interrompe a requisição sem um token válido, antes da closure. DELETE em
+`/contato` não tem rota correspondente e por isso resulta em 405; POST corresponde à rota,
+mas sem token válido recebe 419 do middleware.

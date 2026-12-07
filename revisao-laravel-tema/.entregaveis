@@ -13,5 +13,6 @@ resources/views/veiculos/show.blade.php
 resources/views/veiculos/create.blade.php
 resources/views/sobre.blade.php
 resources/views/manutencao.blade.php
+resources/views/contato.blade.php
 README.md
 respostas.md
