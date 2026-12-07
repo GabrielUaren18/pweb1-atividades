@@ -297,3 +297,26 @@ foi capturado por `veiculos/{indice}` e gerou o mesmo erro de tipo 500, por isso
 precisa ficar antes do resource. Com o padrão ativo, a mesma mudança temporária ainda
 respondeu 301 para `/veiculos/create`, pois `novo` não satisfaz o padrão numérico. Deixei
 o redirect acima do resource no código final.
+
+## Tarefa 09 — Segundo resource, somente leitura
+
+`php artisan route:list --name=vagas`:
+
+```text
+ GET|HEAD vagas .. vagas.index › VagaController@index
+ GET|HEAD vagas/{vaga} .. vagas.show › VagaController@show
+
+ Showing [2] routes
+```
+
+Como `vagas` tem plural regular, o parâmetro padrão é `{vaga}`. Para o resource de veículos,
+usar `except(['edit', 'update', 'destroy'])` equivaleria ao `only(['index', 'create',
+'store', 'show'])` da Tarefa 08; nesse caso `except` enumera três ações, contra quatro em
+`only`. Para este resource somente de leitura, `only(['index', 'show'])` seria menor que o
+`except` exigido, que precisa listar as outras cinco ações.
+
+`/vagas/create` foi atendida pela rota `vagas.show` (`GET|HEAD vagas/{vaga}`), pois não há
+rota `vagas.create`; o identificador `create` não corresponde a nenhuma das três vagas e o
+método respondeu 404. Não deixei as sete ações do resource com métodos vazios: isso
+publicaria rotas de cadastro, edição e exclusão que o sistema não implementa e daria a
+impressão incorreta de que essas operações são suportadas.

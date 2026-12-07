@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PaginaController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\VagaController;
 use App\Http\Controllers\VeiculoController;
 
 Route::view('/sobre', 'sobre', ['versao' => '2.0'])->name('sobre');
@@ -55,6 +56,9 @@ Route::prefix('admin')
         Route::post('/limpar', 'limpar')->name('limpar');
         Route::view('/ajuda', 'admin.ajuda')->name('ajuda');
     });
+
+Route::resource('vagas', VagaController::class)
+    ->except(['create', 'store', 'edit', 'update', 'destroy']);
 
 // Esta é a última rota: captura qualquer endereço que não tenha sido definido acima.
 Route::fallback(function () {
