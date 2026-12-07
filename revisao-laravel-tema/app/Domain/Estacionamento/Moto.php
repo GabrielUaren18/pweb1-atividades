@@ -15,6 +15,7 @@ class Moto extends Veiculo
 
     public function calcularTarifa(float $horas): float
     {
+        // Motos pagam R$ 3,00 por hora; períodos nulos ou negativos são inválidos.
         if ($horas <= 0) {
             throw new InvalidArgumentException('O tempo deve ser maior que zero.');
         }
