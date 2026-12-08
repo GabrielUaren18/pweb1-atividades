@@ -8,6 +8,7 @@ class PaginaController extends Controller
 {
     public function inicio()
     {
+        // Envia os textos da página inicial para que a view apenas os apresente.
         return view('inicio', [
             'sistema' => 'Estacionamento Campus',
             'tema' => 'Tema 08: gestão de veículos no estacionamento',

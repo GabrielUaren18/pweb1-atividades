@@ -4,5 +4,5 @@
 
 @section('conteudo')
     <h1>Sistema em manutenção</h1>
-    <p>O serviço está temporariamente indisponível.</p>
+    <p class="page-lead">O serviço está temporariamente indisponível.</p>
 @endsection

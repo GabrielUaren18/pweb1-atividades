@@ -4,7 +4,8 @@
 
 @section('conteudo')
     <h1>{{ $vaga['codigo'] }}</h1>
+    <p class="page-lead">Detalhes da vaga selecionada.</p>
     <p>Localização: {{ $vaga['localizacao'] }}</p>
     <p>Tipo: {{ $vaga['tipo'] }}</p>
-    <a href="{{ route('vagas.index') }}">Voltar às vagas</a>
+    <a class="button" href="{{ route('vagas.index') }}">Voltar às vagas</a>
 @endsection

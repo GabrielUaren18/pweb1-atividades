@@ -4,26 +4,29 @@
 
 @section('conteudo')
     <h1>Cadastrar veículo</h1>
-    <form method="POST" action="{{ route('veiculos.store') }}">
-        {{-- Protege o formulário contra requisições CSRF falsas. --}}
+    <p class="page-lead">Informe os dados para adicionar um veículo à sua sessão.</p>
+    <form class="form-stack" method="POST" action="{{ route('veiculos.store') }}">
+        {{-- O token protege o envio e old() mantém os dados se a validação pedir correções. --}}
         @csrf
-        <p>
-            Tipo:
-            <select name="tipo">
+        <div class="form-field">
+            <label for="tipo">Tipo</label>
+            <select id="tipo" name="tipo">
                 <option value="carro" @selected(old('tipo') === 'carro')>Carro</option>
                 <option value="moto" @selected(old('tipo') === 'moto')>Moto</option>
                 <option value="caminhonete" @selected(old('tipo') === 'caminhonete')>Caminhonete</option>
             </select>
-            @error('tipo') <small>{{ $message }}</small> @enderror
-        </p>
-        <p>
-            Placa: <input name="placa" value="{{ old('placa') }}">
-            @error('placa') <small>{{ $message }}</small> @enderror
-        </p>
-        <p>
-            Modelo: <input name="modelo" value="{{ old('modelo') }}">
-            @error('modelo') <small>{{ $message }}</small> @enderror
-        </p>
-        <p><button type="submit">Cadastrar</button></p>
+            @error('tipo') <small class="field-error">{{ $message }}</small> @enderror
+        </div>
+        <div class="form-field">
+            <label for="placa">Placa</label>
+            <input id="placa" name="placa" value="{{ old('placa') }}">
+            @error('placa') <small class="field-error">{{ $message }}</small> @enderror
+        </div>
+        <div class="form-field">
+            <label for="modelo">Modelo</label>
+            <input id="modelo" name="modelo" value="{{ old('modelo') }}">
+            @error('modelo') <small class="field-error">{{ $message }}</small> @enderror
+        </div>
+        <button type="submit">Cadastrar veículo</button>
     </form>
 @endsection

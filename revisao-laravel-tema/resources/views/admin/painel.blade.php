@@ -4,16 +4,19 @@
 
 @section('conteudo')
     <h1>Painel administrativo</h1>
-    <p>Total de veículos cadastrados nesta sessão: {{ count($cadastrados) }}</p>
-    <ul>
-        <li>Carros: {{ $porTipo['carro'] ?? 0 }}</li>
-        <li>Motos: {{ $porTipo['moto'] ?? 0 }}</li>
-        <li>Caminhonetes: {{ $porTipo['caminhonete'] ?? 0 }}</li>
+    <p class="page-lead">Resumo dos veículos cadastrados nesta sessão.</p>
+    <p>Total de veículos: <strong>{{ count($cadastrados) }}</strong></p>
+    {{-- Os totais são calculados no controller e exibidos por categoria. --}}
+    <ul class="data-list data-list--compact">
+        <li class="data-list__item">Carros: {{ $porTipo['carro'] ?? 0 }}</li>
+        <li class="data-list__item">Motos: {{ $porTipo['moto'] ?? 0 }}</li>
+        <li class="data-list__item">Caminhonetes: {{ $porTipo['caminhonete'] ?? 0 }}</li>
     </ul>
 
     <form method="POST" action="{{ route('admin.limpar') }}">
+        {{-- A limpeza altera apenas os cadastros da sessão de quem enviou o formulário. --}}
         @csrf
-        <button type="submit">Limpar cadastros</button>
+        <button class="button" type="submit">Limpar cadastros</button>
     </form>
 
     <p><a href="{{ route('admin.ajuda') }}">Ajuda</a></p>

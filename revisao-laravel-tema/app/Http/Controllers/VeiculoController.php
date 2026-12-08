@@ -41,12 +41,14 @@ class VeiculoController extends Controller
 
     public function index()
     {
+        // A listagem inclui os exemplos fixos e os cadastros da sessão atual.
         return view('veiculos.index', ['veiculos' => $this->itens()]);
     }
 
     public function show(int $indice)
     {
         $veiculos = $this->itens();
+        // Um índice que não existe não deve abrir uma página de detalhe inválida.
         if (! array_key_exists($indice, $veiculos)) {
             abort(404);
         }
@@ -84,6 +86,7 @@ class VeiculoController extends Controller
 
     public function create()
     {
+        // Exibe o formulário; store() recebe e valida o envio.
         return view('veiculos.create');
     }
 

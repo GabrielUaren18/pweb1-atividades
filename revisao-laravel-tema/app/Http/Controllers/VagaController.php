@@ -6,6 +6,7 @@ class VagaController extends Controller
 {
     private function itens(): array
     {
+        // Os dados são exemplos fixos usados pelas telas de listagem e detalhe.
         return [
             1 => ['codigo' => 'V-01', 'localizacao' => 'Bloco A', 'tipo' => 'coberta'],
             2 => ['codigo' => 'V-02', 'localizacao' => 'Bloco A', 'tipo' => 'descoberta'],
@@ -21,6 +22,7 @@ class VagaController extends Controller
     public function show(string $vaga)
     {
         $itens = $this->itens();
+        // Confere o formato e a existência antes de acessar o índice do array.
         if (! ctype_digit($vaga) || ! array_key_exists((int) $vaga, $itens)) {
             abort(404);
         }
